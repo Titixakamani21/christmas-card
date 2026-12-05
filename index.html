@@ -105,12 +105,23 @@ html,body{height:100%;background:#120305;overflow:hidden}
 
   <!-- 3 letter card -->
   <style>
-  #card{background:#1E0507 url(treebg.jpg) center/cover no-repeat;transform:translateY(100%);z-index:6}
-  #card.show{transform:none}
-  #card::before{content:"";position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(246,180,90,.26),rgba(150,40,30,.1) 50%,transparent 72%)}
+  #card{z-index:6;pointer-events:none}
+  #card.show{pointer-events:auto}
+  .cbg{position:absolute;inset:0;background:#1E0507 url(treebg.jpg) center/cover no-repeat;opacity:0;transition:opacity 1s .35s ease}
+  #card.show .cbg{opacity:1}
+  .cbg::after{content:"";position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(246,180,90,.26),rgba(150,40,30,.1) 50%,transparent 72%)}
   .paper{position:absolute;left:50%;top:44%;width:84%;aspect-ratio:877/1287;transform:translate(-50%,-50%) rotate(-1.5deg);filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))}
-  #card .paper{opacity:0;transition:opacity .8s .35s,transform 1s .35s cubic-bezier(.2,.8,.2,1);transform:translate(-50%,-42%) rotate(-4deg)}
-  #card.show .paper{opacity:1;transform:translate(-50%,-50%) rotate(-1.5deg)}
+  #card .paper{opacity:0;transform:translate(-50%,-50%) translate(var(--gx,0px),var(--gy,0px)) scale(.12) rotate(-10deg);transition:opacity .5s .5s ease,transform 1.4s .5s cubic-bezier(.22,1,.36,1)}
+  #card.show .paper{opacity:1;transform:translate(-50%,-50%) translate(0px,0px) scale(1) rotate(-1.5deg)}
+  #card .acts{opacity:0;transform:translateY(10px);transition:opacity .7s 1.6s,transform .7s 1.6s}
+  #card.show .acts{opacity:1;transform:none}
+  .flash{position:absolute;left:var(--fx,74%);top:var(--fy,68%);width:70cqw;aspect-ratio:1;margin:-35cqw 0 0 -35cqw;border-radius:50%;pointer-events:none;z-index:7;opacity:0;background:radial-gradient(closest-side,rgba(255,236,190,.95),rgba(246,190,100,.6) 35%,rgba(200,90,40,.18) 65%,transparent)}
+  #card.show .flash{animation:burst 1.7s cubic-bezier(.3,.7,.3,1) forwards}
+  @keyframes burst{0%{opacity:0;transform:scale(.15)}22%{opacity:1;transform:scale(1.2)}55%{opacity:.75;transform:scale(3.2)}100%{opacity:0;transform:scale(5)}}
+  .giftwrap.pop{animation:pop .5s ease-in-out forwards}
+  @keyframes pop{0%{transform:rotate(0)}25%{transform:rotate(-6deg) scale(1.04)}50%{transform:rotate(6deg) scale(1.06)}75%{transform:rotate(-3deg) scale(1.1);filter:brightness(1.3)}100%{transform:scale(1.14);filter:brightness(1.6)}}
+  #tree{transition:opacity .9s ease,transform .9s ease,filter 1.1s .4s ease}
+  #tree.blur{filter:blur(6px) brightness(.85)}
   .paper>img:first-child{display:block;width:100%;height:100%}
   .paper .seal2{position:absolute;left:50%;bottom:-7%;width:27%;height:auto;transform:translateX(-50%) rotate(6deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
   .text{position:absolute;left:21%;right:21%;top:15%;bottom:17%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--wine)}
@@ -141,6 +152,7 @@ html,body{height:100%;background:#120305;overflow:hidden}
   @keyframes fall{to{transform:translateY(110cqh) rotate(540deg);opacity:.2}}
   </style>
   <section class="view" id="card" aria-hidden="true">
+    <div class="cbg"></div>
     <div class="paper">
       <img src="lacecard.png" alt="">
       <div class="text">
@@ -154,6 +166,7 @@ html,body{height:100%;background:#120305;overflow:hidden}
       <button id="mine">Make your own</button>
     </div>
     <div class="confetti" id="conf"></div>
+    <div class="flash"></div>
     <form class="make" id="make"><div>
       <div class="script">Make your own</div>
       <label>To<input id="fTo" maxlength="30" value="Mom &amp; Dad"></label>
@@ -183,7 +196,7 @@ const B=$('bokeh');B.innerHTML=Array.from({length:14},(_,i)=>{const s=10+(i*7)%2
 mv.addEventListener('load',()=>$('loading').remove());
 /* flow */
 const openLetter=()=>{letter.classList.add('go','hide');tree.classList.remove('hide')};letter.addEventListener('click',openLetter);
-const openGift=()=>{card.classList.add('show');card.setAttribute('aria-hidden','false');const c=$('conf');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#E9C46A','#F6EBD6','#B0322A','#D9B56A'][i%4]};animation-delay:${(.5+Math.random()*1.2).toFixed(2)}s"></i>`).join('')};$('gift').addEventListener('click',openGift);$('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+let opened=false;const openGift=()=>{if(opened)return;opened=true;const g=$('gift'),gr=g.getBoundingClientRect(),cr=card.getBoundingClientRect(),gx=gr.left+gr.width/2-cr.left,gy=gr.top+gr.height*.45-cr.top;card.style.setProperty('--gx',(gx-cr.width/2)+'px');card.style.setProperty('--gy',(gy-cr.height*.44)+'px');card.style.setProperty('--fx',gx+'px');card.style.setProperty('--fy',gy+'px');g.classList.add('pop');setTimeout(()=>{tree.classList.add('blur');card.classList.add('show');card.setAttribute('aria-hidden','false');const c=$('conf');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#E9C46A','#F6EBD6','#B0322A','#D9B56A'][i%4]};animation-delay:${(1.2+Math.random()*1.2).toFixed(2)}s"></i>`).join('')},420)};$('gift').addEventListener('click',openGift);$('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 /* personalise: text lives in the link (?to=&msg=&from=), so anyone can make one without code */
 const q=new URLSearchParams(location.search),C={to:q.get('to')||'',msg:q.get('msg')||'',from:q.get('from')||''};
 const apply=c=>document.querySelectorAll('[data-k]').forEach(el=>{if(c[el.dataset.k])el.textContent=c[el.dataset.k]});apply(C);
