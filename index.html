@@ -2,6 +2,13 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#120305">
 <title>Christmas Card</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="💌 You've got a Christmas letter">
+<meta property="og:description" content="Tap to open your card">
+<meta property="og:image" content="/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
 <script>self.ModelViewerElement={dracoDecoderLocation:new URL('draco/',location.href).href};</script>
@@ -123,8 +130,9 @@ html,body{height:100%;background:#120305;overflow:hidden}
   .make input,.make textarea{display:block;width:100%;margin-top:1cqw;font:16px "EB Garamond",serif;color:#3A0C10;background:#FBF5E8;border:1px solid #D9C6A2;border-radius:14px;padding:7px 10px}
   .make textarea{height:22cqw;resize:none;font-size:15px;line-height:1.3}
   .make .out{margin-top:3cqw;display:flex;gap:2cqw}.make .out[hidden]{display:none}.make .out input{margin:0;font-size:13px}
-  .make .out{align-items:center}
-  .make .out button{margin:0;padding:0 16px;white-space:nowrap;display:flex;align-items:center;justify-content:center;line-height:1}
+  .make .out{flex-direction:column;align-items:stretch}
+  .make .out button{margin:0;min-height:48px;display:flex;align-items:center;justify-content:center;line-height:1;font-size:4.8cqw}
+  .make .out .copy{min-height:36px;background:none;color:var(--wine);text-decoration:underline;font-size:4cqw}
   .make>div>button{margin-top:4cqw;width:100%}
   .make .x{background:none;color:var(--wine);border:1px solid var(--wine)}
   .make button{min-height:44px;padding:0 22px;border-radius:99px;border:0;background:var(--wine);color:#F6EBD6;font:inherit;font-size:4.4cqw;cursor:pointer}
@@ -152,7 +160,7 @@ html,body{height:100%;background:#120305;overflow:hidden}
       <label>Your message<textarea id="fMsg" maxlength="220"></textarea></label>
       <label>From<input id="fFrom" maxlength="30" value="Titixa"></label>
       <button>Create my card</button>
-      <div class="out" id="out" hidden><input id="link" readonly aria-label="Your card link"><button type="button" id="copy">Copy</button></div>
+      <div class="out" id="out" hidden><button type="button" id="send">Send your card 💌</button><button type="button" class="copy" id="copy">Copy link</button></div>
       <button type="button" class="x" id="ok">Close</button>
     </div></form>
   </section>
@@ -181,9 +189,13 @@ const q=new URLSearchParams(location.search),C={to:q.get('to')||'',msg:q.get('ms
 const apply=c=>document.querySelectorAll('[data-k]').forEach(el=>{if(c[el.dataset.k])el.textContent=c[el.dataset.k]});apply(C);
 $('fMsg').value=document.querySelector('[data-k=msg]').textContent;
 $('mine').addEventListener('click',()=>$('make').classList.add('on'));$('ok').addEventListener('click',()=>$('make').classList.remove('on'));
+let shareURL='',shareTo='';
 $('make').addEventListener('submit',e=>{e.preventDefault();const c={to:$('fTo').value.trim(),msg:$('fMsg').value.trim(),from:$('fFrom').value.trim()};apply(c);
-  const u=new URL(location.href.split('?')[0]);Object.entries(c).forEach(([k,v])=>v&&u.searchParams.set(k,v));$('link').value=u.toString();$('out').hidden=false});
-$('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('link').value).then(()=>{$('copy').textContent='Copied'},()=>{$('link').select()})});
+  const u=new URL(location.origin+'/');Object.entries(c).forEach(([k,v])=>v&&u.searchParams.set(k,v));shareURL=u.toString();shareTo=c.to;$('out').hidden=false;$('copy').textContent='Copy link'});
+$('send').addEventListener('click',async()=>{const text=`A little Christmas for ${shareTo||'you'} 💌 I made you a card, open it here:`;
+  if(navigator.share){try{await navigator.share({title:'A Christmas letter for you',text,url:shareURL});return}catch(err){if(err&&err.name==='AbortError')return}}
+  location.href='https://wa.me/?text='+encodeURIComponent(text+' '+shareURL)});
+$('copy').addEventListener('click',()=>{navigator.clipboard.writeText(shareURL).then(()=>{$('copy').textContent='Copied'},()=>{})});
 
 }
 </script>
