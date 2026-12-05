@@ -36,7 +36,8 @@ html,body{height:100%;background:#120305;overflow:hidden}
   #letter .from{position:absolute;left:0;right:0;top:17%;text-align:center;text-shadow:0 2px 10px rgba(30,4,8,.6)}
   #letter .from .sc{font-size:6cqw}
   #letter .from .script{font-size:17cqw;margin-top:2cqw}
-  #letter .seal{position:absolute;left:50%;top:52.5%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;border-radius:50%}
+  #letter{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #letter .seal{position:absolute;left:50%;top:52.5%;width:42%;height:0;padding-bottom:42%;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;border-radius:50%}
   #letter .seal:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
   #letter .tap{position:absolute;left:0;right:0;top:76%;text-align:center;font-size:5.4cqw;text-shadow:0 2px 8px rgba(30,4,8,.6)}
   #letter.go{transform:scale(1.15)}
@@ -164,7 +165,7 @@ load('tree.txt',mv).catch(()=>{$('loading').textContent='Tree could not load'});
 const B=$('bokeh');B.innerHTML=Array.from({length:14},(_,i)=>{const s=10+(i*7)%28;return `<i style="width:${s}px;height:${s}px;left:${(i*37)%100}%;top:${15+(i*23)%55}%;animation-delay:-${i*.7}s;opacity:${.25+(i%4)*.1}"></i>`}).join('');
 mv.addEventListener('load',()=>$('loading').remove());
 /* flow */
-$('seal').addEventListener('click',()=>{letter.classList.add('go','hide');tree.classList.remove('hide')});
+const openLetter=()=>{letter.classList.add('go','hide');tree.classList.remove('hide')};letter.addEventListener('click',openLetter);
 const openGift=()=>{card.classList.add('show');card.setAttribute('aria-hidden','false');const c=$('conf');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#E9C46A','#F6EBD6','#B0322A','#D9B56A'][i%4]};animation-delay:${(.5+Math.random()*1.2).toFixed(2)}s"></i>`).join('')};$('gift').addEventListener('click',openGift);$('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
 /* personalise: text lives in the link (?to=&msg=&from=), so anyone can make one without code */
 const q=new URLSearchParams(location.search),C={to:q.get('to')||'',msg:q.get('msg')||'',from:q.get('from')||''};
