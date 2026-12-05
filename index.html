@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#120305">
+<title>Christmas Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<script>self.ModelViewerElement={dracoDecoderLocation:new URL('draco/',location.href).href};</script>
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* VOICE: vintage, warm, a letter from someone who loves you
+   IDEA: break the seal, find the tree, open the gift, read the letter
+   PICTURE: one phone that plays the whole card
+   COLOUR and TYPE: dark wine, cream, gold; Pinyon Script for names, EB Garamond for the rest
+   LAYOUT: phone centred, restart under it */
+:root{color-scheme:light dark;--bg:light-dark(#EFE7DA,#140608);--ink:light-dark(#3A0C10,#F4E9D6);--wine:#6E1419;--lace:#F6EBD6;--gold:#E9C46A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "EB Garamond",Georgia,serif;overflow-x:clip}
+.script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1}
+.sc{font-variant:small-caps;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+html,body{height:100%;background:#120305;overflow:hidden}
+.scr{position:fixed;top:0;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:100svh;overflow:hidden;container-type:inline-size;color:var(--lace);background:#1E0507}
+.view{position:absolute;inset:0;transition:opacity .9s ease,transform .9s ease}
+.hide{opacity:0;pointer-events:none}
+</style>
+
+<main class="scr" id="scr">
+
+  <!-- 1 letter -->
+  <style>
+  #letter{background:#24080B url(letter.jpg) center/cover no-repeat}
+  #letter .from{position:absolute;left:0;right:0;top:17%;text-align:center;text-shadow:0 2px 10px rgba(30,4,8,.6)}
+  #letter .from .sc{font-size:6cqw}
+  #letter .from .script{font-size:17cqw;margin-top:2cqw}
+  #letter .seal{position:absolute;left:50%;top:52.5%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;border-radius:50%}
+  #letter .seal:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+  #letter .tap{position:absolute;left:0;right:0;top:76%;text-align:center;font-size:5.4cqw;text-shadow:0 2px 8px rgba(30,4,8,.6)}
+  #letter.go{transform:scale(1.15)}
+  </style>
+  <section class="view" id="letter">
+    <div class="from"><div class="sc">A little Christmas for</div><div class="script" data-k="to">Mom &amp; Dad</div></div>
+    <button class="seal" id="seal" aria-label="Break the seal"></button>
+    <div class="tap sc">Tap the seal to open</div>
+  </section>
+
+  <!-- 2 tree -->
+  <style>
+  #tree{background:#1E0507 url(treebg.jpg) center/cover no-repeat}
+  /* warm room light behind the tree */
+  #tree::before{content:"";position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(246,180,90,.34),rgba(150,40,30,.12) 45%,transparent 72%);animation:breathe 5s ease-in-out infinite}
+  @keyframes breathe{50%{opacity:.75}}
+  /* the floor: a darker plane with a lit pool where the tree stands */
+  .floor{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(12,2,3,0),rgba(12,2,3,.55) 35%,rgba(8,1,2,.9));z-index:1}
+  .pool{position:absolute;left:50%;bottom:13%;width:120%;height:15%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,120,.32),rgba(120,30,20,.18) 55%,transparent);z-index:1}
+  .contact{position:absolute;left:50%;bottom:16.5%;width:70%;height:5%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);z-index:1;filter:blur(2px)}
+  .bokeh{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .bokeh i{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,210,140,.55),rgba(255,180,100,0) 70%);filter:blur(1px);animation:float 9s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px);opacity:.6}}
+  #tree .title{position:absolute;left:0;right:0;top:7%;text-align:center;z-index:5;color:#F8E8C2;text-shadow:0 0 18px rgba(246,214,150,.55)}
+  #tree .title .sc{font-size:9cqw}
+  #tree .title .script{font-size:20cqw;margin-top:-1cqw}
+  #mv{position:absolute;left:-6%;right:6%;top:21%;height:64%;width:100%;--poster-color:transparent;background:transparent;z-index:2}
+  .lights{position:absolute;left:12%;right:24%;top:30%;height:50%;z-index:3;pointer-events:none}
+  .lights i{position:absolute;width:5px;height:5px;border-radius:50%;background:#FFE7A8;box-shadow:0 0 8px 3px rgba(255,214,130,.8);animation:tw 2.2s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+  .star{position:absolute;left:44%;top:30.5%;width:18%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:3;pointer-events:none;background:radial-gradient(closest-side,rgba(255,236,170,.95),rgba(255,206,110,.4) 40%,transparent 70%);animation:shine 2.4s ease-in-out infinite}
+  .star::before,.star::after{content:"";position:absolute;left:50%;top:50%;width:160%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,240,190,.9),transparent);transform:translate(-50%,-50%) rotate(45deg)}
+  .star::after{transform:translate(-50%,-50%) rotate(-45deg)}
+  @keyframes shine{50%{transform:translate(-50%,-50%) scale(1.25);opacity:.75}}
+  /* the gift sits in front, bottom right, overlapping the tree */
+  .giftwrap{position:absolute;right:-2%;bottom:10%;width:56%;aspect-ratio:1;z-index:4;cursor:pointer;animation:wig 3.4s ease-in-out infinite;transform-origin:50% 85%}
+  .giftwrap::after{content:"";position:absolute;left:12%;right:12%;bottom:12%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);z-index:-1;filter:blur(3px)}
+  #gmv{width:100%;height:100%;--poster-color:transparent;background:transparent;pointer-events:none}
+  .giftwrap:focus-visible{outline:2px solid var(--gold);outline-offset:-10px;border-radius:20px}
+  @keyframes wig{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-4deg)}84%{transform:rotate(4deg)}88%{transform:rotate(-2deg)}92%{transform:rotate(1deg)}}
+  .gtag{position:absolute;right:8%;bottom:9.5%;z-index:5;font-size:4.2cqw;color:#F8E8C2;text-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none}
+  #tree .tap{position:absolute;left:0;right:0;bottom:3.5%;text-align:center;font-size:5cqw;z-index:5;color:rgba(246,235,214,.85)}
+  .loading{position:absolute;left:0;right:0;top:52%;text-align:center;font-size:4.6cqw;color:rgba(246,235,214,.6);z-index:1}
+  </style>
+  <section class="view hide" id="tree">
+    <div class="bokeh" id="bokeh"></div>
+    <div class="floor"></div><div class="pool"></div><div class="contact"></div>
+    <div class="title"><div class="sc">Merry</div><div class="script">Christmas</div></div>
+    <div class="loading" id="loading">Lighting the tree…</div>
+    <model-viewer id="mv" auto-rotate rotation-per-second="12deg" auto-rotate-delay="0" camera-controls disable-zoom disable-pan interaction-prompt="none" shadow-intensity="1.2" shadow-softness="1" environment-image="neutral" exposure="1.15" camera-orbit="0deg 80deg 105%" alt="3D Christmas tree"></model-viewer>
+    <div class="lights" id="lights"></div>
+    <div class="star"></div>
+    <div class="giftwrap" id="gift" role="button" tabindex="0" aria-label="Open the gift">
+      <model-viewer id="gmv" shadow-intensity="1.3" shadow-softness=".6" environment-image="neutral" exposure="1.1" camera-orbit="-30deg 70deg 130%" interaction-prompt="none" alt="3D gift box"></model-viewer>
+    </div>
+    <div class="tap sc">Tap the gift to open</div>
+  </section>
+
+  <!-- 3 letter card -->
+  <style>
+  #card{background:#1E0607 url(lace.jpg) center/cover no-repeat;transform:translateY(100%);z-index:6}
+  #card.show{transform:none}
+  .text{position:absolute;left:25%;right:25%;top:29%;bottom:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--wine)}
+  .text .sc{font-size:5cqw;color:#B0322A}
+  .text .name{font-size:15cqw;margin:2cqw 0 4cqw}
+  .text p{margin:0;font-size:4.6cqw;line-height:1.4;color:#4A1418}
+  .text .sign{margin-top:6cqw;font-size:9cqw}
+  .acts{position:absolute;left:8%;right:8%;bottom:6.5%;display:flex;gap:3cqw}
+  .acts a,.acts button{flex:1;min-height:44px;display:grid;place-items:center;border-radius:99px;font:inherit;font-size:4.4cqw;text-decoration:none;cursor:pointer}
+  .acts a{background:#F6EBD6;color:var(--wine);border:0}
+  .acts button{background:none;color:var(--lace);border:1px solid rgba(246,235,214,.6)}
+  .acts a:focus-visible,.acts button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .make{position:absolute;inset:0;z-index:8;background:rgba(20,2,4,.7);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+  .make.on{opacity:1;pointer-events:auto}
+  .make>div{width:86%;max-height:92%;overflow:auto;background:#F6EBD6;color:var(--wine);border-radius:18px;padding:22px 18px;text-align:center}
+  .make .script{font-size:12cqw}
+  .make label{display:block;text-align:left;font-size:4.2cqw;color:#B0322A;margin-top:3cqw}
+  .make input,.make textarea{display:block;width:100%;margin-top:1cqw;font:16px "EB Garamond",serif;color:#3A0C10;background:#FBF5E8;border:1px solid #D9C6A2;border-radius:14px;padding:7px 10px}
+  .make textarea{height:22cqw;resize:none;font-size:15px;line-height:1.3}
+  .make .out{margin-top:3cqw;display:flex;gap:2cqw}.make .out[hidden]{display:none}.make .out input{margin:0;font-size:13px}
+  .make .out button{margin:0;padding:0 14px;white-space:nowrap}
+  .make>div>button{margin-top:4cqw;width:100%}
+  .make .x{background:none;color:var(--wine);border:1px solid var(--wine)}
+  .make button{min-height:44px;padding:0 22px;border-radius:99px;border:0;background:var(--wine);color:#F6EBD6;font:inherit;font-size:4.4cqw;cursor:pointer}
+  .confetti{position:absolute;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+  .confetti i{position:absolute;top:-10px;width:6px;height:10px;border-radius:2px;animation:fall 2.6s ease-in forwards}
+  @keyframes fall{to{transform:translateY(110cqh) rotate(540deg);opacity:.2}}
+  </style>
+  <section class="view" id="card" aria-hidden="true">
+    <div class="text">
+      <div class="script name" data-k="to">Mom &amp; Dad</div>
+      <p data-k="msg">Thank you for every hug, every meal and every late-night call this year. Something small, made with a lot of love.</p>
+      <div class="script sign">With love, <span data-k="from">Titixa</span></div>
+    </div>
+    <div class="acts">
+      <a id="send" href="https://wa.me/?text=Merry%20Christmas!%20I%20loved%20my%20card%20%E2%9D%A4%EF%B8%8F">Send love back</a>
+      <button id="mine">Make your own</button>
+    </div>
+    <div class="confetti" id="conf"></div>
+    <form class="make" id="make"><div>
+      <div class="script">Make your own</div>
+      <label>To<input id="fTo" maxlength="30" value="Mom &amp; Dad"></label>
+      <label>Your message<textarea id="fMsg" maxlength="220"></textarea></label>
+      <label>From<input id="fFrom" maxlength="30" value="Titixa"></label>
+      <button>Create my card</button>
+      <div class="out" id="out" hidden><input id="link" readonly aria-label="Your card link"><button type="button" id="copy">Copy</button></div>
+      <button type="button" class="x" id="ok">Close</button>
+    </div></form>
+  </section>
+
+
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const letter=$('letter'),tree=$('tree'),card=$('card'),mv=$('mv');
+/* lights scattered in a cone */
+const L=$('lights');let h='';
+for(let i=0;i<34;i++){const y=Math.random(),x=.5+(Math.random()-.5)*(.25+y*.75);h+=`<i style="left:${x*100}%;top:${y*100}%;animation-delay:-${(Math.random()*2.2).toFixed(2)}s;background:${['#FFE7A8','#FFD27A','#FFF4D6','#FFB38A'][i%4]}"></i>`}
+L.innerHTML=h;
+/* load the model */
+const load=(f,el)=>fetch(f).then(r=>r.ok?r.text():Promise.reject()).then(b=>{const bin=atob(b.trim()),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);el.src=URL.createObjectURL(new Blob([u],{type:'model/gltf-binary'}))});
+load('tree.txt',mv).catch(()=>{$('loading').textContent='Tree could not load'});load('gift.txt',$('gmv')).catch(()=>{});
+const B=$('bokeh');B.innerHTML=Array.from({length:14},(_,i)=>{const s=10+(i*7)%28;return `<i style="width:${s}px;height:${s}px;left:${(i*37)%100}%;top:${15+(i*23)%55}%;animation-delay:-${i*.7}s;opacity:${.25+(i%4)*.1}"></i>`}).join('');
+mv.addEventListener('load',()=>$('loading').remove());
+/* flow */
+$('seal').addEventListener('click',()=>{letter.classList.add('go','hide');tree.classList.remove('hide')});
+const openGift=()=>{card.classList.add('show');card.setAttribute('aria-hidden','false');const c=$('conf');c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#E9C46A','#F6EBD6','#B0322A','#D9B56A'][i%4]};animation-delay:${(.5+Math.random()*1.2).toFixed(2)}s"></i>`).join('')};$('gift').addEventListener('click',openGift);$('gift').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift()}});
+/* personalise: text lives in the link (?to=&msg=&from=), so anyone can make one without code */
+const q=new URLSearchParams(location.search),C={to:q.get('to')||'',msg:q.get('msg')||'',from:q.get('from')||''};
+const apply=c=>document.querySelectorAll('[data-k]').forEach(el=>{if(c[el.dataset.k])el.textContent=c[el.dataset.k]});apply(C);
+$('fMsg').value=document.querySelector('[data-k=msg]').textContent;
+$('mine').addEventListener('click',()=>$('make').classList.add('on'));$('ok').addEventListener('click',()=>$('make').classList.remove('on'));
+$('make').addEventListener('submit',e=>{e.preventDefault();const c={to:$('fTo').value.trim(),msg:$('fMsg').value.trim(),from:$('fFrom').value.trim()};apply(c);
+  const u=new URL(location.href.split('?')[0]);Object.entries(c).forEach(([k,v])=>v&&u.searchParams.set(k,v));$('link').value=u.toString();$('out').hidden=false});
+$('copy').addEventListener('click',()=>{navigator.clipboard.writeText($('link').value).then(()=>{$('copy').textContent='Copied'},()=>{$('link').select()})});
+
+}
+</script>
+</body></html>
