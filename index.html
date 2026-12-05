@@ -98,15 +98,20 @@ html,body{height:100%;background:#120305;overflow:hidden}
 
   <!-- 3 letter card -->
   <style>
-  #card{background:#1E0607 url(lace.jpg) center/cover no-repeat;transform:translateY(100%);z-index:6}
+  #card{background:#1E0507 url(treebg.jpg) center/cover no-repeat;transform:translateY(100%);z-index:6}
   #card.show{transform:none}
-  .text{position:absolute;left:25%;right:25%;top:32%;bottom:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--wine)}
-  .text .sc{font-size:5cqw;color:#B0322A}
-  .text .name{font-size:15cqw;margin:2cqw 0 4cqw}
-  .text p{margin:0;font-size:4.6cqw;line-height:1.4;color:#4A1418}
-  .text .sign{margin-top:6cqw;font-size:9cqw}
-  .acts{position:absolute;left:8%;right:8%;bottom:6.5%;display:flex;gap:3cqw}
-  .acts a,.acts button{flex:1;min-height:44px;display:grid;place-items:center;border-radius:99px;font:inherit;font-size:4.4cqw;text-decoration:none;cursor:pointer}
+  #card::before{content:"";position:absolute;left:50%;top:44%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(246,180,90,.26),rgba(150,40,30,.1) 50%,transparent 72%)}
+  .paper{position:absolute;left:50%;top:44%;width:84%;aspect-ratio:877/1287;transform:translate(-50%,-50%) rotate(-1.5deg);filter:drop-shadow(0 22px 26px rgba(0,0,0,.6))}
+  #card .paper{opacity:0;transition:opacity .8s .35s,transform 1s .35s cubic-bezier(.2,.8,.2,1);transform:translate(-50%,-42%) rotate(-4deg)}
+  #card.show .paper{opacity:1;transform:translate(-50%,-50%) rotate(-1.5deg)}
+  .paper>img:first-child{display:block;width:100%;height:100%}
+  .paper .seal2{position:absolute;left:50%;bottom:-7%;width:27%;height:auto;transform:translateX(-50%) rotate(6deg);filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+  .text{position:absolute;left:21%;right:21%;top:15%;bottom:17%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--wine)}
+  .text .name{font-size:13cqw;margin:0 0 4cqw}
+  .text p{margin:0;font-size:4.3cqw;line-height:1.45;color:#4A1418}
+  .text .sign{margin-top:5cqw;font-size:8.5cqw}
+  .acts{position:absolute;left:0;right:0;bottom:4.5%;display:flex;justify-content:center}
+  .acts button{min-width:56%;min-height:44px;display:grid;place-items:center;border-radius:99px;font:inherit;font-size:4.4cqw;text-decoration:none;cursor:pointer}
   .acts a{background:#F6EBD6;color:var(--wine);border:0}
   .acts button{background:none;color:var(--lace);border:1px solid rgba(246,235,214,.6)}
   .acts a:focus-visible,.acts button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -128,13 +133,16 @@ html,body{height:100%;background:#120305;overflow:hidden}
   @keyframes fall{to{transform:translateY(110cqh) rotate(540deg);opacity:.2}}
   </style>
   <section class="view" id="card" aria-hidden="true">
-    <div class="text">
-      <div class="script name" data-k="to">Mom &amp; Dad</div>
-      <p data-k="msg">Thank you for every hug, every meal and every late-night call this year. Something small, made with a lot of love.</p>
-      <div class="script sign">With love, <span data-k="from">Titixa</span></div>
+    <div class="paper">
+      <img src="lacecard.png" alt="">
+      <div class="text">
+        <div class="script name" data-k="to">Mom &amp; Dad</div>
+        <p data-k="msg">Thank you for every hug, every meal and every late-night call this year. Something small, made with a lot of love.</p>
+        <div class="script sign">With love, <span data-k="from">Titixa</span></div>
+      </div>
+      <img class="seal2" src="sealcut.png" alt="">
     </div>
     <div class="acts">
-      <a id="send" href="https://wa.me/?text=Merry%20Christmas!%20I%20loved%20my%20card%20%E2%9D%A4%EF%B8%8F">Send love back</a>
       <button id="mine">Make your own</button>
     </div>
     <div class="confetti" id="conf"></div>
